@@ -1,0 +1,25 @@
+# Datos (nunca versionar el backup ni datasets pesados)
+*.bak
+data/
+mlruns/
+mlflow.db
+*.parquet
+*.csv
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.python-version.local
+.pytest_cache/
+
+# Entorno
+.env
+
+# Sistema
+.DS_Store
+
+# Modelos / artefactos pesados
+*.joblib
+*.pkl
+*.ubj

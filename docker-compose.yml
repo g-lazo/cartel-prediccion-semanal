@@ -1,0 +1,28 @@
+services:
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/mlflow.Dockerfile
+    # Host 5001 -> contenedor 5000: el 5000 del host lo ocupa AirPlay Receiver en macOS
+    ports:
+      - "5001:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    restart: unless-stopped
+
+  mssql:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    platform: linux/arm64/v8
+    profiles: ["extract"]
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_PASSWORD}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./backup:/var/opt/mssql/backup
+      - mssql_data:/var/opt/mssql
+
+volumes:
+  mlflow_data:
+  mssql_data:
