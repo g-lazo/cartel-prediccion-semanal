@@ -5,6 +5,8 @@ mlruns/
 mlflow.db
 *.parquet
 *.csv
+# excepción: snapshots de resultados para el cartel sí se versionan
+!docs/figuras/*.csv
 
 # Python / uv
 .venv/
